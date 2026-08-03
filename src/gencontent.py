@@ -40,10 +40,10 @@ def generate_pages_recursive(dir_path_content, template_path, dest_dir_path, bas
 
     if os.path.isfile(entry_path) == True and entry.endswith(".md"):
       destination_directory_full_file_path = (destination_directory_path / entry).with_suffix(".html")
-      generate_page(entry_path, template_path, destination_directory_full_file_path)
+      generate_page(entry_path, template_path, destination_directory_full_file_path, basepath)
         
     else:
       new_destination_path = destination_directory_path / entry
       os.makedirs(new_destination_path, 0o755, exist_ok=True)
-      generate_pages_recursive(os.path.join(content_directory, entry), template_path, new_destination_path)
+      generate_pages_recursive(os.path.join(content_directory, entry), template_path, new_destination_path, basepath)
       
